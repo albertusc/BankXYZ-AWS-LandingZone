@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank XYZ Internet Banking</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap");
+
+    :root {
+      --bg: #f2efe6;
+      --panel: #ffffff;
+      --ink: #1f2a44;
+      --accent: #0f766e;
+      --accent-2: #f59e0b;
+      --muted: #64748b;
+      --ring: rgba(15, 118, 110, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 10%, rgba(15, 118, 110, 0.18), transparent 40%),
+        radial-gradient(circle at 92% 85%, rgba(245, 158, 11, 0.2), transparent 36%),
+        var(--bg);
+      padding: 24px;
+    }
+
+    .card {
+      width: min(920px, 100%);
+      background: var(--panel);
+      border: 1px solid rgba(31, 42, 68, 0.08);
+      border-radius: 20px;
+      box-shadow: 0 22px 45px rgba(24, 32, 56, 0.12);
+      overflow: hidden;
+      animation: settle 700ms ease-out;
+    }
+
+    .hero {
+      padding: 28px 30px;
+      background: linear-gradient(120deg, #0f766e 0%, #155e75 60%, #1f2a44 100%);
+      color: #fff;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      letter-spacing: 0.2px;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 70ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      padding: 24px;
+    }
+
+    .tile {
+      border: 1px solid rgba(31, 42, 68, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+    }
+
+    .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .value {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 24px 24px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #ecfeff;
+      border: 1px solid var(--ring);
+      color: #0f766e;
+      font-weight: 600;
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes settle {
+      from { opacity: 0; transform: translateY(16px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="hero">
+      <h1>Bank XYZ Internet Banking</h1>
+      <p>Operational simulation endpoint for migration validation and service health checks.</p>
+    </section>
+
+    <section class="grid">
+      <article class="tile">
+        <div class="label">Environment</div>
+        <div class="value">${environment}</div>
+      </article>
+      <article class="tile">
+        <div class="label">Application</div>
+        <div class="value">Internet Banking</div>
+      </article>
+      <article class="tile">
+        <div class="label">Version</div>
+        <div class="value">Simulation v2.0</div>
+      </article>
+      <article class="tile">
+        <div class="label">Runtime</div>
+        <div class="value">Apache on Amazon Linux</div>
+      </article>
+    </section>
+
+    <div class="badge">
+      <span class="pulse"></span>
+      Service online and reachable.
+    </div>
+  </main>
+</body>
+</html>

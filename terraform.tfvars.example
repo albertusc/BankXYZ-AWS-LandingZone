@@ -1,0 +1,269 @@
+# ===================================
+# Terraform Variables Example File
+# Bank XYZ Landing Zone Configuration
+# 
+# Copy this file to terraform.tfvars and modify values as needed
+# ===================================
+
+# ===================================
+# PROJECT CONFIGURATION
+# ===================================
+
+# Nama project - akan digunakan sebagai prefix untuk semua resource
+project_name = "bankxyz"
+
+# AWS Region - Jakarta region untuk compliance
+aws_region = "ap-southeast-3"
+
+# Management Account Email (required for Organizations/Control Tower)
+management_account_email = "management@your-domain.com"  # CHANGE THIS to your email
+
+# Environment (prod will be part of application_account_emails structure)
+# environment = "prod"  # commented out (not used as standalone variable)
+
+# ===================================
+# NETWORKING CONFIGURATION
+# ===================================
+
+# VPC CIDR block untuk Hub network
+vpc_cidr = "10.0.0.0/16"
+
+# Subnet CIDRs akan dihitung otomatis dalam module networking
+# Public subnets: 10.0.1.0/24, 10.0.2.0/24  
+# Private app subnets: 10.0.11.0/24, 10.0.12.0/24
+# Private DB subnets: 10.0.21.0/24, 10.0.22.0/24
+
+# ===================================
+# COST OPTIMIZATION SETTINGS
+# ===================================
+
+# Instance type untuk EC2 instances (cost-optimized)
+# ec2_instance_type = "t2.micro"  # commented out (defined in instance_types variable instead)
+
+# Database instance class (cost-optimized)
+# db_instance_class = "db.t2.micro"  # Free Tier eligible - commented out (not used in current modules)
+
+# Enable/disable monitoring untuk cost control
+# enable_detailed_monitoring = false  # commented out (defined in autoscaling_config instead)
+
+# ===================================
+# APPLICATION ACCOUNT EMAILS
+# 15 Akun untuk 5 Aplikasi x 3 Environment
+# IMPORTANT: Gunakan email addresses yang UNIK dan VALID
+# Setiap email hanya bisa digunakan untuk 1 AWS account
+# ===================================
+
+application_account_emails = {
+  # Internet Banking Application
+  "internetbanking-dev"  = "internetbanking-dev@your-domain.com"
+  "internetbanking-test" = "internetbanking-test@your-domain.com"
+  "internetbanking-prod" = "internetbanking-prod@your-domain.com"
+  
+  # HR Application  
+  "hrapp-dev"  = "hrapp-dev@your-domain.com"
+  "hrapp-test" = "hrapp-test@your-domain.com"
+  "hrapp-prod" = "hrapp-prod@your-domain.com"
+  
+  # Mobile API
+  "mobileapi-dev"  = "mobileapi-dev@your-domain.com"
+  "mobileapi-test" = "mobileapi-test@your-domain.com"
+  "mobileapi-prod" = "mobileapi-prod@your-domain.com"
+  
+  # Data Warehouse
+  "datawarehouse-dev"  = "datawarehouse-dev@your-domain.com"
+  "datawarehouse-test" = "datawarehouse-test@your-domain.com"
+  "datawarehouse-prod" = "datawarehouse-prod@your-domain.com"
+  
+  # Marketing Site
+  "marketing-dev"  = "marketing-dev@your-domain.com"
+  "marketing-test" = "marketing-test@your-domain.com"
+  "marketing-prod" = "marketing-prod@your-domain.com"
+}
+
+# ===================================
+# EXAMPLE EMAIL CONFIGURATIONS
+# Choose one of the patterns below:
+# ===================================
+
+# OPTION 1: Using Gmail with + addressing (for testing)
+# Note: Gmail treats email+suffix@gmail.com as email@gmail.com
+# This is useful for testing but all accounts will go to same inbox
+#
+# application_account_emails = {
+#   "internetbanking-dev"  = "youremail+ib-dev@gmail.com"
+#   "internetbanking-test" = "youremail+ib-test@gmail.com"
+#   "internetbanking-prod" = "youremail+ib-prod@gmail.com"
+#   "hrapp-dev"            = "youremail+hr-dev@gmail.com"
+#   "hrapp-test"           = "youremail+hr-test@gmail.com"
+#   "hrapp-prod"           = "youremail+hr-prod@gmail.com"
+#   "mobileapi-dev"        = "youremail+mobile-dev@gmail.com"
+#   "mobileapi-test"       = "youremail+mobile-test@gmail.com"
+#   "mobileapi-prod"       = "youremail+mobile-prod@gmail.com"
+#   "datawarehouse-dev"    = "youremail+dw-dev@gmail.com"
+#   "datawarehouse-test"   = "youremail+dw-test@gmail.com"
+#   "datawarehouse-prod"   = "youremail+dw-prod@gmail.com"
+#   "marketing-dev"        = "youremail+mkt-dev@gmail.com"
+#   "marketing-test"       = "youremail+mkt-test@gmail.com"
+#   "marketing-prod"       = "youremail+mkt-prod@gmail.com"
+# }
+
+# OPTION 2: Using your organization domain
+# Replace "yourcompany.com" with your actual domain
+#
+# application_account_emails = {
+#   "internetbanking-dev"  = "aws-ib-dev@yourcompany.com"
+#   "internetbanking-test" = "aws-ib-test@yourcompany.com"
+#   "internetbanking-prod" = "aws-ib-prod@yourcompany.com"
+#   "hrapp-dev"            = "aws-hr-dev@yourcompany.com"
+#   "hrapp-test"           = "aws-hr-test@yourcompany.com"
+#   "hrapp-prod"           = "aws-hr-prod@yourcompany.com"
+#   "mobileapi-dev"        = "aws-mobile-dev@yourcompany.com"
+#   "mobileapi-test"       = "aws-mobile-test@yourcompany.com"
+#   "mobileapi-prod"       = "aws-mobile-prod@yourcompany.com"
+#   "datawarehouse-dev"    = "aws-dw-dev@yourcompany.com"
+#   "datawarehouse-test"   = "aws-dw-test@yourcompany.com"
+#   "datawarehouse-prod"   = "aws-dw-prod@yourcompany.com"
+#   "marketing-dev"        = "aws-mkt-dev@yourcompany.com"
+#   "marketing-test"       = "aws-mkt-test@yourcompany.com"
+#   "marketing-prod"       = "aws-mkt-prod@yourcompany.com"
+# }
+
+# OPTION 3: Using temporary email services (for quick testing)
+# WARNING: Only use for testing, these emails may not be secure
+#
+# application_account_emails = {
+#   "internetbanking-dev"  = "bankxyz-ib-dev@tempmail.org"
+#   "internetbanking-test" = "bankxyz-ib-test@tempmail.org"
+#   "internetbanking-prod" = "bankxyz-ib-prod@tempmail.org"
+#   # ... continue with pattern
+# }
+
+# ===================================
+# APPLICATION-SPECIFIC SETTINGS
+# ===================================
+
+# Database settings for RDS instances
+# db_name     = "bankxyz"      # commented out (use database_config instead)
+# db_username = "admin"        # commented out (use database_config instead)
+# Note: db_password akan di-generate secara otomatis untuk security
+
+# Lambda runtime settings
+# lambda_runtime = "python3.9"  # commented out (use lambda_config instead)
+
+# S3 bucket settings
+# enable_s3_versioning = true  # commented out (not used in current modules)
+# s3_lifecycle_enabled = true  # commented out (use s3_config instead)
+
+# ===================================
+# TAGS CONFIGURATION
+# ===================================
+
+# Additional tags yang akan diterapkan ke semua resource
+# additional_tags = {  # commented out (global tags are now set in module)
+  # Business tags
+  # "CostCenter"   = "IT-Infrastructure"
+  # "Department"   = "Information-Technology"
+  # "Owner"        = "Platform-Team"
+  
+  # Compliance tags
+  # "Compliance"   = "BI-Regulation"
+  # "DataClass"    = "Internal"
+  # "BackupPolicy" = "Daily"
+  
+  # Operational tags
+  # "Monitoring"   = "Enabled"
+  # "Alerting"     = "Enabled"
+  # "Automation"   = "Terraform"
+  
+  # Project tags
+  # "Project"      = "Digital-Banking-Transformation"
+  # "Phase"        = "Landing-Zone-Setup"
+  # "Simulation"   = "true"
+# }
+
+# ===================================
+# OPTIONAL: ADVANCED CONFIGURATION
+# ===================================
+
+# Uncomment and modify if you need advanced settings
+
+# # VPN Configuration for Direct Connect simulation
+# vpn_destination_cidr = "192.168.0.0/16"  # Your on-premises network
+# vpn_preshared_key    = "your-pre-shared-key-here"
+
+# # Backup retention settings
+# backup_retention_days = 7
+
+# # Log retention settings  
+# log_retention_days = 30
+
+# # Auto Scaling settings
+# asg_min_size = 1
+# asg_max_size = 3
+# asg_desired_capacity = 1
+
+# # Database backup settings
+# db_backup_retention_period = 7
+# db_backup_window = "03:00-04:00"
+# db_maintenance_window = "sun:04:00-sun:05:00"
+
+# ===================================
+# DEPLOYMENT NOTES
+# ===================================
+
+# 1. BEFORE DEPLOYMENT:
+#    - Copy this file to terraform.tfvars
+#    - Update all email addresses to real, unique addresses
+#    - Verify you have AWS CLI configured with appropriate permissions
+#    - Ensure your AWS account has Organizations feature enabled
+#
+# 2. DURING DEPLOYMENT:
+#    - Run: terraform init
+#    - Run: terraform plan
+#    - Review the plan carefully
+#    - Run: terraform apply
+#    - Deployment will take 15-30 minutes
+#
+# 3. AFTER DEPLOYMENT:
+#    - Check AWS Console for created accounts
+#    - Verify Control Tower Landing Zone is active
+#    - Test application endpoints
+#    - Review cost estimates in AWS Cost Explorer
+#
+# 4. COST CONSIDERATIONS:
+#    - Total estimated cost: $50-100 USD/month
+#    - Most resources are Free Tier eligible
+#    - Main costs: NAT Gateway (~$45/month), data transfer
+#    - Monitor costs daily during simulation
+#
+# 5. CLEANUP:
+#    - Before destroying: manually delete non-empty S3 buckets
+#    - Run: terraform destroy
+#    - Verify all resources are cleaned up
+#    - Check for any remaining charges
+
+# ===================================
+# TROUBLESHOOTING
+# ===================================
+
+# Common Issues:
+# 1. "Email already in use" error:
+#    - Each email can only be used once across all AWS accounts
+#    - Use unique emails or add suffixes (+dev, +test, +prod)
+#
+# 2. "Control Tower setup failed":
+#    - Ensure your account has Control Tower permissions
+#    - Check if Organizations is already configured
+#    - Verify you're using the management account
+#
+# 3. "Resource limit exceeded":
+#    - Check your AWS service limits
+#    - Request limit increases if needed
+#    - Consider reducing instance counts
+#
+# 4. "Region not supported":
+#    - Ensure ap-southeast-3 (Jakarta) supports all services
+#    - Some services may not be available in all regions
+#    - Check AWS documentation for service availability
+
+# For support: Check AWS documentation or contact AWS Support

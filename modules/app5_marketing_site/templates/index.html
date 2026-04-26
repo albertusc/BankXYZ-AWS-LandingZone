@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank XYZ | Smart Financial Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #102a43;
+      --paper: #fffdf7;
+      --brand: #0369a1;
+      --brand-2: #0f766e;
+      --gold: #f59e0b;
+      --muted: #486581;
+      --card: #ffffff;
+      --line: rgba(16, 42, 67, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Sora", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(3, 105, 161, 0.16), transparent 38%),
+        radial-gradient(circle at 92% 92%, rgba(245, 158, 11, 0.18), transparent 34%),
+        var(--paper);
+    }
+
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 253, 247, 0.9);
+      border-bottom: 1px solid var(--line);
+      z-index: 20;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 0 0 5px rgba(3, 105, 161, 0.16);
+    }
+
+    .menu {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .hero {
+      padding: 68px 0 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4.4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 16px 0 24px;
+      color: var(--muted);
+      max-width: 58ch;
+      line-height: 1.7;
+    }
+
+    .cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-prime {
+      background: linear-gradient(120deg, var(--brand), var(--brand-2));
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: #e0f2fe;
+      color: #0c4a6e;
+    }
+
+    .panel {
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 45px rgba(16, 42, 67, 0.1);
+      padding: 18px;
+      animation: rise 700ms ease-out;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(110px, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px dashed rgba(16, 42, 67, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .metric strong { font-size: 1.1rem; }
+
+    .section {
+      padding: 24px 0 42px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 24px rgba(16, 42, 67, 0.12);
+    }
+
+    .foot {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 18px 0 34px;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; padding-top: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <div class="brand"><span class="dot"></span>Bank XYZ</div>
+      <nav class="menu">
+        <span>Beranda</span>
+        <span>Produk</span>
+        <span>Layanan</span>
+        <span>Kontak</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Perbankan digital yang cepat, aman, dan terasa premium.</h1>
+        <p class="lead">Bank XYZ membantu nasabah pribadi dan bisnis mengelola finansial dengan pengalaman modern, infrastruktur cloud yang andal, dan standar keamanan enterprise.</p>
+        <div class="cta">
+          <a class="btn btn-prime" href="#">Buka Rekening</a>
+          <a class="btn btn-soft" href="#">Internet Banking</a>
+        </div>
+      </div>
+      <aside class="panel">
+        <h3>Layanan Populer</h3>
+        <div class="metrics">
+          <div class="metric"><strong>24/7</strong><br>Mobile Banking</div>
+          <div class="metric"><strong>5000+</strong><br>ATM Nasional</div>
+          <div class="metric"><strong>1M+</strong><br>Nasabah Aktif</div>
+          <div class="metric"><strong>99.9%</strong><br>Uptime Target</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>Solusi Unggulan</h2>
+      <div class="cards">
+        <article class="card"><strong>Mobile Banking</strong><p>Kontrol transaksi dan notifikasi real-time.</p></article>
+        <article class="card"><strong>Internet Banking</strong><p>Dashboard transaksi lengkap untuk personal dan bisnis.</p></article>
+        <article class="card"><strong>Kartu Kredit</strong><p>Benefit kompetitif dengan kontrol limit fleksibel.</p></article>
+        <article class="card"><strong>Pembiayaan</strong><p>Skema kredit adaptif untuk rumah dan usaha.</p></article>
+      </div>
+    </section>
+
+    <footer class="foot">Bank XYZ marketing site simulation on AWS.</footer>
+  </main>
+</body>
+</html>
